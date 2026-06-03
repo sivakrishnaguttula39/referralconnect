@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <title>Referral Connect Jobs</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+
+        body{
+            background:#f4f6f9;
+        }
+
+        .hero-section{
+            background:white;
+            border-radius:20px;
+            padding:40px;
+            margin-bottom:40px;
+        }
+
+        .page-title{
+            font-weight:bold;
+            color:#0d3b66;
+        }
+
+        .company-card{
+            border:none;
+            border-radius:20px;
+            transition:0.3s;
+        }
+
+        .company-card:hover{
+            transform:translateY(-8px);
+            box-shadow:0px 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .company-title{
+            color:#0d3b66;
+            font-weight:bold;
+            font-size:30px;
+        }
+
+        .footer{
+            margin-top:60px;
+            text-align:center;
+            color:gray;
+            padding:20px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container mt-5">
+
+    <!-- Header -->
+
+    <div class="hero-section shadow-sm">
+
+        <h1 class="display-4 fw-bold text-primary">
+            🚀 Latest Job Openings
+        </h1>
+
+        <p class="lead">
+            Find referral opportunities from top companies and track your applications easily.
+        </p>
+
+    </div>
+
+    <!-- Company Cards -->
+
+    <div class="row g-4">
+
+        <div class="col-md-4"
+             th:each="company : ${companies}">
+
+            <div class="card company-card shadow-sm h-100">
+
+                <div class="card-body text-center">
+
+                    <h3 class="company-title mb-3"
+                        th:text="${company.companyName}">
+                    </h3>
+
+                    <hr>
+
+                    <p class="fs-5">
+                        <strong>Role:</strong>
+                        <span th:text="${company.jobRole}"></span>
+                    </p>
+
+                    <p class="fs-5">
+                        <strong>Experience:</strong>
+                        <span th:text="${company.experience}"></span>
+                    </p>
+
+                    <div class="mt-4">
+
+                        <a th:href="${company.applyLink}"
+                           target="_blank"
+                           class="btn btn-success btn-lg">
+
+                            Apply Now
+
+                        </a>
+
+                    </div>
+
+                    <form action="/apply"
+                          method="post"
+                          class="mt-3">
+
+                        <input type="hidden"
+                               name="companyName"
+                               th:value="${company.companyName}">
+
+                        <button type="submit"
+                                class="btn btn-primary">
+
+                            I Applied
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+
+    <div class="footer">
+
+        <hr>
+
+        <p>
+            © 2026 Referral Connect | Developed by Siva Krishna
+        </p>
+
+        <p>
+            All Rights Reserved
+        </p>
+
+    </div>
+
+</div>
+
+</body>
+
+</html>
